@@ -692,20 +692,29 @@
             color: #d9dce3
         }
 
-        /* ---------- Seleção de valor, Dados do doador & Métodos ---------- */
+        /* ---------- Etapa 1: Seleção de valor & Botão DOAR ---------- */
 
-        .methods {
+        .donation-flow {
             background: var(--bg);
-            padding: 32px 0 36px;
-            scroll-margin-top: 10px
+            padding: 36px 0 40px;
+            scroll-margin-top: 12px
         }
 
         .amt-box {
             background: var(--bg-alt);
             border: 1px solid var(--line);
             border-radius: 16px;
-            padding: 24px 22px;
-            margin-bottom: 20px
+            padding: 26px 24px
+        }
+
+        .amt-step-tag {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 6px
         }
 
         .amt-box h2 {
@@ -860,24 +869,144 @@
             min-height: 18px
         }
 
+        .amt-cta-area {
+            display: none;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px dashed var(--line);
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .amt-cta-area.show {
+            display: flex
+        }
+
         .amt-picked {
-            margin: 14px 0 0;
-            font-size: 14px;
-            font-weight: 600;
+            margin: 0;
+            font-size: 15px;
+            font-weight: 700;
             color: var(--navy)
+        }
+
+        .btn-donate-next {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(180deg, #22c068, var(--green) 55%, var(--green-dark));
+            color: #fff;
+            border: 0;
+            border-radius: 999px;
+            padding: 15px 32px;
+            min-height: 52px;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 10px 24px var(--green-glow);
+            transition: transform .15s ease, box-shadow .15s ease
+        }
+
+        .btn-donate-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px var(--green-glow)
+        }
+
+        .btn-donate-next:active {
+            transform: translateY(1px)
+        }
+
+        /* ---------- Etapa 2: Página / Secção de Métodos de Pagamento ---------- */
+
+        .payment-page {
+            display: none;
+            margin-top: 28px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 26px 24px;
+            box-shadow: 0 8px 28px rgba(15, 39, 71, .06);
+            scroll-margin-top: 16px
+        }
+
+        .payment-page.show {
+            display: block
+        }
+
+        .payment-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .payment-top h2 {
+            margin: 4px 0 0;
+            font-size: 22px;
+            color: var(--navy);
+            font-weight: 800
+        }
+
+        .payment-top h2::after {
+            content: "";
+            display: block;
+            width: 30px;
+            height: 3px;
+            background: var(--red);
+            margin-top: 8px
+        }
+
+        .payment-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--blush);
+            border: 1px solid var(--line);
+            color: var(--navy);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .btn-change-amt {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px 12px;
+            min-height: 38px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer
+        }
+
+        .btn-change-amt:hover {
+            color: var(--navy);
+            border-color: var(--navy)
         }
 
         .donor-box {
             background: var(--bg-alt);
             border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 22px;
+            border-radius: 14px;
+            padding: 20px;
             margin-bottom: 24px
         }
 
         .donor-box h3 {
             margin: 0 0 14px;
-            font-size: 17px;
+            font-size: 16px;
             color: var(--navy);
             font-weight: 800
         }
@@ -925,21 +1054,13 @@
         }
 
         .receipt-tab-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
             margin-bottom: 10px
         }
 
         .receipt-tab-title {
             font-size: 14px;
             font-weight: 800;
-            color: var(--navy);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px
+            color: var(--navy)
         }
 
         .receipt-drop {
@@ -1041,39 +1162,22 @@
             cursor: pointer
         }
 
-        .methods-stage {
-            display: none
-        }
-
-        .methods-stage.show {
-            display: block
-        }
-
         .m-grid {
             display: grid;
             grid-template-columns: 1fr 1.75fr;
-            gap: 30px;
+            gap: 28px;
             align-items: center
         }
 
-        .methods h2 {
-            margin: 0 0 8px;
-            font-size: 21px;
+        .m-grid h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
             color: var(--navy);
             font-weight: 800
         }
 
-        .methods h2::after {
-            content: "";
-            display: block;
-            width: 30px;
-            height: 3px;
-            background: var(--red);
-            margin-top: 8px
-        }
-
-        .methods .sub {
-            margin: 12px 0 0;
+        .m-grid .sub {
+            margin: 0;
             font-size: 13.5px;
             color: var(--ink)
         }
@@ -1085,7 +1189,7 @@
         }
 
         .m-btn {
-            background: var(--card);
+            background: var(--bg-alt);
             border: 2px solid var(--green);
             border-radius: 10px;
             padding: 16px 8px 12px;
@@ -1100,7 +1204,7 @@
             gap: 8px;
             min-height: 84px;
             justify-content: center;
-            transition: box-shadow .15s, transform .15s
+            transition: box-shadow .15s, transform .15s, background .15s
         }
 
         .m-btn:hover {
@@ -1599,7 +1703,8 @@
             }
             .copy-row button,
             .btn-wa,
-            .custom-amt-apply {
+            .custom-amt-apply,
+            .btn-donate-next {
                 width: 100%
             }
             .custom-amt-wrap {
@@ -1763,9 +1868,11 @@
         </div>
     </section>
 
-    <section class="methods" id="doar">
+    <section class="donation-flow" id="doar">
         <div class="wrap">
+            <!-- PASSO 1: ESCOLHER VALOR + BOTÃO DOAR -->
             <div class="amt-box" id="amount-selector">
+                <span class="amt-step-tag">Passo 1 de 2</span>
                 <h2>Escolha o valor da sua doação</h2>
                 <p class="amt-sub">Valor mínimo: 10 MT • Valor máximo: 10.000 MT. Contribua por E-MOLA ou M-PESA.</p>
                 <div class="amt-grid" role="group" aria-label="Valores de doação">
@@ -1791,50 +1898,66 @@
                     </div>
                     <p class="amt-err" id="amt-err" role="alert"></p>
                 </div>
-                <p class="amt-picked" id="amt-picked">Selecione um valor acima para ver os métodos de pagamento.</p>
+
+                <div class="amt-cta-area" id="amt-cta-area">
+                    <p class="amt-picked" id="amt-picked"></p>
+                    <button type="button" class="btn-donate-next" id="btn-go-payment">DOAR</button>
+                </div>
             </div>
 
-            <div class="donor-box" id="donor-details">
-                <h3>Dados do doador e comprovativo</h3>
-                <div class="donor-fields">
-                    <div class="field-group">
-                        <label for="donor-name">Nome do doador</label>
-                        <input type="text" id="donor-name" autocomplete="name" placeholder="Digite o seu nome completo">
+            <!-- PASSO 2: PÁGINA / SECÇÃO ORGANIZADA DE MÉTODOS DE PAGAMENTO -->
+            <div class="payment-page" id="payment-page" aria-live="polite">
+                <div class="payment-top">
+                    <div>
+                        <span class="amt-step-tag">Passo 2 de 2</span>
+                        <h2>Métodos de pagamento</h2>
                     </div>
-                    <div class="field-group">
-                        <label for="donor-phone">Número de telefone</label>
-                        <input type="tel" id="donor-phone" autocomplete="tel" inputmode="tel" placeholder="Ex.: 84 / 86 / +258...">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                        <span class="payment-badge" id="payment-amt-badge">Valor: —</span>
+                        <button type="button" class="btn-change-amt" id="btn-change-amt">Alterar valor</button>
                     </div>
                 </div>
 
-                <div class="receipt-tab" id="receipt-tab" role="region" aria-label="Enviar comprovativo">
-                    <div class="receipt-tab-head">
-                        <span class="receipt-tab-title">Aba de envio de comprovativo</span>
-                    </div>
-                    <label class="receipt-drop" for="receipt-file">
-                        <input type="file" id="receipt-file" accept="image/*,application/pdf">
-                        <span class="receipt-info">
-                            <strong>Selecionar comprovativo de transferência</strong>
-                            Imagem (JPG, PNG, WEBP) ou PDF
-                        </span>
-                        <span class="receipt-btn">Enviar comprovativo</span>
-                    </label>
-                    <div class="receipt-preview" id="receipt-preview" aria-live="polite">
-                        <img id="receipt-img" alt="Pré-visualização do comprovativo">
-                        <div class="receipt-meta">
-                            <b id="receipt-name">Nenhum ficheiro selecionado</b>
-                            <span id="receipt-size"></span>
+                <div class="donor-box" id="donor-details">
+                    <h3>Dados do doador e comprovativo</h3>
+                    <div class="donor-fields">
+                        <div class="field-group">
+                            <label for="donor-name">Nome do doador</label>
+                            <input type="text" id="donor-name" autocomplete="name" placeholder="Digite o seu nome completo">
                         </div>
-                        <button type="button" class="receipt-clear" id="receipt-clear">Remover</button>
+                        <div class="field-group">
+                            <label for="donor-phone">Número de telefone</label>
+                            <input type="tel" id="donor-phone" autocomplete="tel" inputmode="tel" placeholder="Ex.: 84 / 86 / +258...">
+                        </div>
+                    </div>
+
+                    <div class="receipt-tab" id="receipt-tab" role="region" aria-label="Enviar comprovativo">
+                        <div class="receipt-tab-head">
+                            <span class="receipt-tab-title">Aba de envio de comprovativo</span>
+                        </div>
+                        <label class="receipt-drop" for="receipt-file">
+                            <input type="file" id="receipt-file" accept="image/*,application/pdf">
+                            <span class="receipt-info">
+                                <strong>Selecionar comprovativo de transferência</strong>
+                                Imagem (JPG, PNG, WEBP) ou PDF
+                            </span>
+                            <span class="receipt-btn">Enviar comprovativo</span>
+                        </label>
+                        <div class="receipt-preview" id="receipt-preview" aria-live="polite">
+                            <img id="receipt-img" alt="Pré-visualização do comprovativo">
+                            <div class="receipt-meta">
+                                <b id="receipt-name">Nenhum ficheiro selecionado</b>
+                                <span id="receipt-size"></span>
+                            </div>
+                            <button type="button" class="receipt-clear" id="receipt-clear">Remover</button>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="methods-stage" id="methods-stage">
                 <div class="m-grid">
                     <div>
-                        <h2>Escolha o seu método de doação</h2>
-                        <p class="sub">Valor escolhido: <strong id="selected-amt-label">—</strong>. É rápido, seguro e fácil. Juntos, podemos mais!</p>
+                        <h3>Escolha como deseja transferir</h3>
+                        <p class="sub">Selecione um método abaixo para copiar os dados de pagamento.</p>
                     </div>
                     <div>
                         <div class="m-btns" role="group" aria-label="Métodos de doação">
@@ -1845,6 +1968,7 @@
                         </div>
                     </div>
                 </div>
+
                 <ol class="steps" aria-label="Como doar">
                     <li><b>1</b>Escolha o método</li>
                     <li><b>2</b>Copie os dados</li>
@@ -1852,7 +1976,9 @@
                     <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
                 </ol>
                 <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
+
                 <div class="pay" id="pay" aria-live="polite"></div>
+
                 <div class="thanks" id="thanks" tabindex="-1" aria-live="polite">
                     <h3>Obrigado por ajudar ❤️</h3>
                     <p class="thanks-summary" id="thanks-summary"></p>
@@ -1873,7 +1999,7 @@
             </details>
             <details>
                 <summary>Como faço a doação?</summary>
-                <p>Escolha um valor, selecione um método, copie os dados, faça a transferência na sua aplicação (fora deste site) e volte para tocar em “Já fiz a minha doação”.</p>
+                <p>Escolha um valor, clique em DOAR, selecione um método, copie os dados, faça a transferência na sua aplicação (fora deste site) e volte para tocar em “Já fiz a minha doação”.</p>
             </details>
             <details>
                 <summary>O botão “Já fiz a minha doação” confirma o pagamento?</summary>
@@ -2215,9 +2341,13 @@
             var customInput = document.getElementById("custom-amt-input");
             var customApply = document.getElementById("custom-amt-apply");
             var amtErr = document.getElementById("amt-err");
+            var amtCtaArea = document.getElementById("amt-cta-area");
             var amtPicked = document.getElementById("amt-picked");
-            var methodsStage = document.getElementById("methods-stage");
-            var selectedAmtLabel = document.getElementById("selected-amt-label");
+            var btnGoPayment = document.getElementById("btn-go-payment");
+            var btnChangeAmt = document.getElementById("btn-change-amt");
+
+            var paymentPage = document.getElementById("payment-page");
+            var paymentAmtBadge = document.getElementById("payment-amt-badge");
 
             var receiptInput = document.getElementById("receipt-file");
             var receiptPreview = document.getElementById("receipt-preview");
@@ -2287,11 +2417,11 @@
                 }
 
                 var formatted = fmt(num);
-                selectedAmtLabel.textContent = formatted;
-                amtPicked.textContent = "Valor escolhido: " + formatted + ". Agora escolha o método de pagamento abaixo:";
-                methodsStage.classList.add("show");
+                amtPicked.textContent = "Valor selecionado: " + formatted;
+                paymentAmtBadge.textContent = "Valor: " + formatted;
+                amtCtaArea.classList.add("show");
 
-                if (currentMethod) {
+                if (currentMethod && paymentPage.classList.contains("show")) {
                     show(currentMethod);
                 }
 
@@ -2326,6 +2456,31 @@
                     e.preventDefault();
                     applyAmount(customInput.value, false);
                 }
+            });
+
+            function openPaymentPage() {
+                if (!selectedAmount) return;
+                paymentAmtBadge.textContent = "Valor: " + fmt(selectedAmount);
+                paymentPage.classList.add("show");
+                try {
+                    paymentPage.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                } catch (e) {}
+            }
+
+            btnGoPayment.addEventListener("click", function() {
+                openPaymentPage();
+            });
+
+            btnChangeAmt.addEventListener("click", function() {
+                try {
+                    document.getElementById("amount-selector").scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+                } catch (e) {}
             });
 
             function waAnchor(href, loc, label) {
