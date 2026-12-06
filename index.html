@@ -921,7 +921,7 @@
             transform: translateY(1px)
         }
 
-        /* ---------- Etapa 2: Métodos de Pagamento primeiro, depois Dados & Comprovativo ---------- */
+        /* ---------- Etapa 2: Métodos de Pagamento, Número selecionado, Dados & Comprovativo ---------- */
 
         .payment-page {
             display: none;
@@ -1046,7 +1046,7 @@
         }
 
         .m-btn[aria-pressed="true"] {
-            box-shadow: 0 0 0 3px rgba(24, 169, 87, .2);
+            box-shadow: 0 0 0 3px rgba(24, 169, 87, .25);
             background: var(--blush)
         }
 
@@ -1077,6 +1077,77 @@
         .logo-emola i {
             font-style: normal;
             color: #1c4fa3
+        }
+
+        .pay {
+            display: none;
+            margin-top: 20px;
+            background: var(--bg-alt);
+            border: 2px solid var(--green);
+            border-radius: 14px;
+            padding: 20px 22px
+        }
+
+        .pay.show {
+            display: block
+        }
+
+        .pay h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--navy)
+        }
+
+        .pay p {
+            margin: 0 0 12px;
+            font-size: 14px
+        }
+
+        .copy-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center
+        }
+
+        .copy-row code {
+            background: var(--card);
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            color: var(--navy);
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-all;
+            user-select: all;
+            -webkit-user-select: all
+        }
+
+        .copy-row button {
+            background: var(--green);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            min-height: 46px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .copy-row button:hover {
+            background: var(--green-dark)
+        }
+
+        .pay small {
+            display: block;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600
         }
 
         .steps {
@@ -1120,76 +1191,6 @@
             font-size: 13px;
             font-weight: 600;
             color: var(--navy)
-        }
-
-        .pay {
-            display: none;
-            margin-top: 20px;
-            background: var(--bg-alt);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 20px 22px
-        }
-
-        .pay.show {
-            display: block
-        }
-
-        .pay h3 {
-            margin: 0 0 6px;
-            font-size: 16px;
-            color: var(--navy)
-        }
-
-        .pay p {
-            margin: 0 0 12px;
-            font-size: 14px
-        }
-
-        .copy-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center
-        }
-
-        .copy-row code {
-            background: var(--card);
-            border: 2px solid var(--green);
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: .04em;
-            color: var(--navy);
-            max-width: 100%;
-            overflow-wrap: anywhere;
-            word-break: break-all;
-            user-select: all;
-            -webkit-user-select: all
-        }
-
-        .copy-row button {
-            background: var(--green);
-            color: #fff;
-            border: 0;
-            border-radius: 8px;
-            padding: 11px 16px;
-            min-height: 44px;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer
-        }
-
-        .copy-row button:hover {
-            background: var(--green-dark)
-        }
-
-        .pay small {
-            display: block;
-            margin-top: 12px;
-            color: var(--muted);
-            font-size: 12.5px
         }
 
         .donor-box {
@@ -1905,7 +1906,7 @@
                 </div>
             </div>
 
-            <!-- PASSO 2: MÉTODOS DE PAGAMENTO PRIMEIRO, DEPOIS DADOS DO DOADOR E COMPROVATIVO -->
+            <!-- PASSO 2: MÉTODOS DE PAGAMENTO + NÚMERO SELECIONADO LOGO ABAIXO, DEPOIS DADOS DO DOADOR E COMPROVATIVO -->
             <div class="payment-page" id="payment-page" aria-live="polite">
                 <div class="payment-top">
                     <div>
@@ -1921,7 +1922,7 @@
                 <div class="m-grid">
                     <div>
                         <h3>Escolha como deseja transferir</h3>
-                        <p class="sub">Selecione um método abaixo para copiar os dados de pagamento.</p>
+                        <p class="sub">Toque num método para ver o respectivo número e copiar.</p>
                     </div>
                     <div>
                         <div class="m-btns" role="group" aria-label="Métodos de doação">
@@ -1933,6 +1934,9 @@
                     </div>
                 </div>
 
+                <!-- NÚMERO / DADOS DO MÉTODO SELECIONADO LOGO ABAIXO DOS BOTÕES -->
+                <div class="pay" id="pay" aria-live="polite"></div>
+
                 <ol class="steps" aria-label="Como doar">
                     <li><b>1</b>Escolha o método</li>
                     <li><b>2</b>Copie os dados</li>
@@ -1940,8 +1944,6 @@
                     <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
                 </ol>
                 <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
-
-                <div class="pay" id="pay" aria-live="polite"></div>
 
                 <div class="donor-box" id="donor-details">
                     <h3>Dados do doador e comprovativo</h3>
@@ -2585,6 +2587,12 @@
                 pay.appendChild(conf);
 
                 pay.classList.add("show");
+                try {
+                    pay.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest"
+                    });
+                } catch (e) {}
             }
 
             function confirmDonation(k) {
