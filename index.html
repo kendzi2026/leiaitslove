@@ -692,12 +692,361 @@
             color: #d9dce3
         }
 
-        /* ---------- Métodos ---------- */
+        /* ---------- Seleção de valor, Dados do doador & Métodos ---------- */
 
         .methods {
             background: var(--bg);
-            padding: 26px 0 30px;
+            padding: 32px 0 36px;
             scroll-margin-top: 10px
+        }
+
+        .amt-box {
+            background: var(--bg-alt);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 24px 22px;
+            margin-bottom: 20px
+        }
+
+        .amt-box h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+            color: var(--navy);
+            font-weight: 800
+        }
+
+        .amt-box h2::after {
+            content: "";
+            display: block;
+            width: 30px;
+            height: 3px;
+            background: var(--red);
+            margin-top: 8px
+        }
+
+        .amt-sub {
+            margin: 12px 0 18px;
+            font-size: 14px;
+            color: var(--ink)
+        }
+
+        .amt-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px
+        }
+
+        .amt-btn {
+            background: var(--card);
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            padding: 13px 10px;
+            min-height: 48px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+            transition: border-color .15s, background .15s, transform .15s, box-shadow .15s
+        }
+
+        .amt-btn:hover {
+            border-color: var(--green);
+            transform: translateY(-2px)
+        }
+
+        .amt-btn[aria-pressed="true"] {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+            box-shadow: 0 6px 16px var(--green-glow)
+        }
+
+        .amt-other-btn {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+            background: var(--card);
+            border: 2px dashed var(--green);
+            border-radius: 10px;
+            padding: 14px 16px;
+            min-height: 48px;
+            font: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            color: var(--green-dark);
+            cursor: pointer;
+            transition: background .15s, color .15s
+        }
+
+        .amt-other-btn:hover,
+        .amt-other-btn[aria-pressed="true"] {
+            background: var(--green);
+            border-style: solid;
+            color: #fff
+        }
+
+        .custom-amt-panel {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line)
+        }
+
+        .custom-amt-panel.show {
+            display: block
+        }
+
+        .custom-amt-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center
+        }
+
+        .custom-amt-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            flex: 1;
+            min-width: 180px;
+            max-width: 280px
+        }
+
+        .custom-amt-wrap input {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 52px 10px 14px;
+            border: 2px solid var(--green);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--navy);
+            font: inherit;
+            font-size: 16px;
+            font-weight: 700
+        }
+
+        .custom-amt-wrap span {
+            position: absolute;
+            right: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            pointer-events: none
+        }
+
+        .custom-amt-apply {
+            background: var(--green);
+            color: #fff;
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 18px;
+            min-height: 46px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .custom-amt-apply:hover {
+            background: var(--green-dark)
+        }
+
+        .amt-err {
+            margin: 8px 0 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red-dark);
+            min-height: 18px
+        }
+
+        .amt-picked {
+            margin: 14px 0 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
+        .donor-box {
+            background: var(--bg-alt);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 24px
+        }
+
+        .donor-box h3 {
+            margin: 0 0 14px;
+            font-size: 17px;
+            color: var(--navy);
+            font-weight: 800
+        }
+
+        .donor-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .field-group label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .field-group input[type="text"],
+        .field-group input[type="tel"] {
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--navy);
+            font: inherit;
+            font-size: 15px;
+            transition: border-color .15s
+        }
+
+        .field-group input[type="text"]:focus,
+        .field-group input[type="tel"]:focus {
+            border-color: var(--green)
+        }
+
+        .receipt-tab {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--line)
+        }
+
+        .receipt-tab-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        .receipt-tab-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .receipt-drop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: var(--card);
+            border: 2px dashed var(--green);
+            border-radius: 10px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: background .15s
+        }
+
+        .receipt-drop:hover {
+            background: var(--blush)
+        }
+
+        .receipt-drop input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .receipt-info {
+            font-size: 13.5px;
+            color: var(--ink)
+        }
+
+        .receipt-info strong {
+            display: block;
+            color: var(--navy)
+        }
+
+        .receipt-btn {
+            background: var(--green);
+            color: #fff;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .receipt-preview {
+            display: none;
+            margin-top: 12px;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 12px
+        }
+
+        .receipt-preview.show {
+            display: flex
+        }
+
+        .receipt-preview img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: none
+        }
+
+        .receipt-preview img.show {
+            display: block
+        }
+
+        .receipt-meta {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px
+        }
+
+        .receipt-meta b {
+            display: block;
+            color: var(--navy);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .receipt-clear {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--red-dark);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .methods-stage {
+            display: none
+        }
+
+        .methods-stage.show {
+            display: block
         }
 
         .m-grid {
@@ -759,7 +1108,8 @@
         }
 
         .m-btn[aria-pressed="true"] {
-            box-shadow: 0 0 0 3px rgba(24, 169, 87, .2)
+            box-shadow: 0 0 0 3px rgba(24, 169, 87, .2);
+            background: var(--blush)
         }
 
         .m-btn svg {
@@ -1010,6 +1360,13 @@
             color: var(--ink)
         }
 
+        .thanks-summary {
+            margin: 0 auto 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--navy)
+        }
+
         .thanks small {
             display: block;
             margin-top: 12px;
@@ -1209,7 +1566,8 @@
             .sit-grid,
             .trans-grid,
             .m-grid,
-            .final .wrap {
+            .final .wrap,
+            .donor-fields {
                 grid-template-columns: 1fr
             }
             .story-photo {
@@ -1219,6 +1577,9 @@
             }
             .cards {
                 grid-template-columns: 1fr 1fr
+            }
+            .amt-grid {
+                grid-template-columns: repeat(2, 1fr)
             }
             .m-btns,
             .steps {
@@ -1237,8 +1598,12 @@
                 padding: 0
             }
             .copy-row button,
-            .btn-wa {
+            .btn-wa,
+            .custom-amt-apply {
                 width: 100%
+            }
+            .custom-amt-wrap {
+                max-width: none
             }
         }
 
@@ -1399,34 +1764,102 @@
     </section>
 
     <section class="methods" id="doar">
-        <div class="wrap m-grid">
-            <div>
-                <h2>Escolha o seu método de doação</h2>
-                <p class="sub">Doe o valor que desejar. É rápido, seguro e fácil. Juntos, podemos mais!</p>
+        <div class="wrap">
+            <div class="amt-box" id="amount-selector">
+                <h2>Escolha o valor da sua doação</h2>
+                <p class="amt-sub">Valor mínimo: 10 MT • Valor máximo: 10.000 MT. Contribua por E-MOLA ou M-PESA.</p>
+                <div class="amt-grid" role="group" aria-label="Valores de doação">
+                    <button type="button" class="amt-btn" data-amt="10" aria-pressed="false">10 MT</button>
+                    <button type="button" class="amt-btn" data-amt="20" aria-pressed="false">20 MT</button>
+                    <button type="button" class="amt-btn" data-amt="50" aria-pressed="false">50 MT</button>
+                    <button type="button" class="amt-btn" data-amt="100" aria-pressed="false">100 MT</button>
+                    <button type="button" class="amt-btn" data-amt="200" aria-pressed="false">200 MT</button>
+                    <button type="button" class="amt-btn" data-amt="500" aria-pressed="false">500 MT</button>
+                    <button type="button" class="amt-btn" data-amt="1000" aria-pressed="false">1000 MT</button>
+                    <button type="button" class="amt-btn" data-amt="2000" aria-pressed="false">2000 MT</button>
+                    <button type="button" class="amt-btn" data-amt="5000" aria-pressed="false">5000 MT</button>
+                    <button type="button" class="amt-btn" data-amt="10000" aria-pressed="false">10 000 MT</button>
+                    <button type="button" class="amt-other-btn" id="btn-other-amt" aria-pressed="false">ESCOLHER OUTRO VALOR</button>
+                </div>
+                <div class="custom-amt-panel" id="custom-amt-panel">
+                    <div class="custom-amt-row">
+                        <div class="custom-amt-wrap">
+                            <input type="number" id="custom-amt-input" min="10" max="10000" step="1" inputmode="numeric" placeholder="Ex.: 250" aria-label="Digite outro valor em Meticais entre 10 e 10.000">
+                            <span>MT</span>
+                        </div>
+                        <button type="button" class="custom-amt-apply" id="custom-amt-apply">Confirmar valor</button>
+                    </div>
+                    <p class="amt-err" id="amt-err" role="alert"></p>
+                </div>
+                <p class="amt-picked" id="amt-picked">Selecione um valor acima para ver os métodos de pagamento.</p>
             </div>
-            <div>
-                <div class="m-btns" role="group" aria-label="Métodos de doação">
-                    <button type="button" class="m-btn" data-m="mpesa" aria-pressed="false"><span class="logo-mpesa"><i>m</i>-Pesa</span>M-Pesa</button>
-                    <button type="button" class="m-btn" data-m="emola" aria-pressed="false"><span class="logo-emola"><i>e</i>-mola</span>e-Mola</button>
-                    <button type="button" class="m-btn" data-m="banco" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="#1c5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 16 5l13 7zM6 14v10M12 14v10M20 14v10M26 14v10M3 27h26"/></svg>Transferência bancária</button>
-                    <button type="button" class="m-btn" data-m="outro" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.800L3 29l6.400-2A13 13 0 1 0 16 3Z" fill="#25d366"/><path d="M11.500 10c.4-.8 1-.7 1.400-.6l.9 2.100c.1.300 0 .600-.2.900l-.6.700c.8 1.500 2 2.600 3.600 3.400l.8-.9c.2-.2.500-.3.800-.2l2 .9c.2.100.3.600 0 1.100-.5.900-1.500 1.400-2.600 1.200-3.300-.7-6.200-3.500-7-6.800-.1-.6.100-1.300.9-1.800Z" fill="#fff"/></svg>Outro método</button>
+
+            <div class="donor-box" id="donor-details">
+                <h3>Dados do doador e comprovativo</h3>
+                <div class="donor-fields">
+                    <div class="field-group">
+                        <label for="donor-name">Nome do doador</label>
+                        <input type="text" id="donor-name" autocomplete="name" placeholder="Digite o seu nome completo">
+                    </div>
+                    <div class="field-group">
+                        <label for="donor-phone">Número de telefone</label>
+                        <input type="tel" id="donor-phone" autocomplete="tel" inputmode="tel" placeholder="Ex.: 84 / 86 / +258...">
+                    </div>
+                </div>
+
+                <div class="receipt-tab" id="receipt-tab" role="region" aria-label="Enviar comprovativo">
+                    <div class="receipt-tab-head">
+                        <span class="receipt-tab-title">Aba de envio de comprovativo</span>
+                    </div>
+                    <label class="receipt-drop" for="receipt-file">
+                        <input type="file" id="receipt-file" accept="image/*,application/pdf">
+                        <span class="receipt-info">
+                            <strong>Selecionar comprovativo de transferência</strong>
+                            Imagem (JPG, PNG, WEBP) ou PDF
+                        </span>
+                        <span class="receipt-btn">Enviar comprovativo</span>
+                    </label>
+                    <div class="receipt-preview" id="receipt-preview" aria-live="polite">
+                        <img id="receipt-img" alt="Pré-visualização do comprovativo">
+                        <div class="receipt-meta">
+                            <b id="receipt-name">Nenhum ficheiro selecionado</b>
+                            <span id="receipt-size"></span>
+                        </div>
+                        <button type="button" class="receipt-clear" id="receipt-clear">Remover</button>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="wrap">
-            <ol class="steps" aria-label="Como doar">
-                <li><b>1</b>Escolha o método</li>
-                <li><b>2</b>Copie os dados</li>
-                <li><b>3</b>Transfira na sua app, fora deste site</li>
-                <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
-            </ol>
-            <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
-            <div class="pay" id="pay" aria-live="polite"></div>
-            <div class="thanks" id="thanks" tabindex="-1" aria-live="polite">
-                <h3>Obrigado por ajudar ❤️</h3>
-                <p>Se desejar, envie o comprovativo para a nossa equipa para registo e prestação de contas.</p>
-                <a class="btn-wa" id="wa-thanks" data-wa data-loc="thanks" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar comprovativo no WhatsApp</a>
-                <small>Registámos o seu aviso de que a transferência foi feita. Isto não significa que o pagamento já foi verificado: a nossa equipa confirma o recebimento manualmente.</small>
+
+            <div class="methods-stage" id="methods-stage">
+                <div class="m-grid">
+                    <div>
+                        <h2>Escolha o seu método de doação</h2>
+                        <p class="sub">Valor escolhido: <strong id="selected-amt-label">—</strong>. É rápido, seguro e fácil. Juntos, podemos mais!</p>
+                    </div>
+                    <div>
+                        <div class="m-btns" role="group" aria-label="Métodos de doação">
+                            <button type="button" class="m-btn" data-m="mpesa" aria-pressed="false"><span class="logo-mpesa"><i>m</i>-Pesa</span>M-Pesa</button>
+                            <button type="button" class="m-btn" data-m="emola" aria-pressed="false"><span class="logo-emola"><i>e</i>-mola</span>e-Mola</button>
+                            <button type="button" class="m-btn" data-m="banco" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="#1c5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 16 5l13 7zM6 14v10M12 14v10M20 14v10M26 14v10M3 27h26"/></svg>Transferência bancária</button>
+                            <button type="button" class="m-btn" data-m="outro" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.800L3 29l6.400-2A13 13 0 1 0 16 3Z" fill="#25d366"/><path d="M11.500 10c.4-.8 1-.7 1.400-.6l.9 2.100c.1.300 0 .600-.2.900l-.6.700c.8 1.500 2 2.600 3.600 3.400l.8-.9c.2-.2.500-.3.800-.2l2 .9c.2.100.3.600 0 1.100-.5.900-1.500 1.400-2.600 1.200-3.300-.7-6.200-3.500-7-6.800-.1-.6.100-1.300.9-1.800Z" fill="#fff"/></svg>Outro método</button>
+                        </div>
+                    </div>
+                </div>
+                <ol class="steps" aria-label="Como doar">
+                    <li><b>1</b>Escolha o método</li>
+                    <li><b>2</b>Copie os dados</li>
+                    <li><b>3</b>Transfira na sua app, fora deste site</li>
+                    <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
+                </ol>
+                <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
+                <div class="pay" id="pay" aria-live="polite"></div>
+                <div class="thanks" id="thanks" tabindex="-1" aria-live="polite">
+                    <h3>Obrigado por ajudar ❤️</h3>
+                    <p class="thanks-summary" id="thanks-summary"></p>
+                    <p>Se desejar, envie o comprovativo para a nossa equipa para registo e prestação de contas.</p>
+                    <a class="btn-wa" id="wa-thanks" data-wa data-loc="thanks" href="#" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar comprovativo no WhatsApp</a>
+                    <small>Registámos o seu aviso de que a transferência foi feita. Isto não significa que o pagamento já foi verificado: a nossa equipa confirma o recebimento manualmente.</small>
+                </div>
             </div>
         </div>
     </section>
@@ -1440,7 +1873,7 @@
             </details>
             <details>
                 <summary>Como faço a doação?</summary>
-                <p>Escolha um método, copie os dados, faça a transferência na sua aplicação (fora deste site) e volte para tocar em “Já fiz a minha doação”.</p>
+                <p>Escolha um valor, selecione um método, copie os dados, faça a transferência na sua aplicação (fora deste site) e volte para tocar em “Já fiz a minha doação”.</p>
             </details>
             <details>
                 <summary>O botão “Já fiz a minha doação” confirma o pagamento?</summary>
@@ -1518,12 +1951,16 @@
         (function() {
             "use strict";
 
+            var MIN_AMT = 10;
+            var MAX_AMT = 10000;
+
             var CFG = window.CONFIG || {};
             var pixelOn = !!window.__metaPixelOn;
             var utm = {};
             var lastFire = {};
             var currentMethod = null;
-            var lastUserMethod = null;
+            var selectedAmount = null;
+            var receiptFile = null;
 
             function throttle(key, ms) {
                 var n = Date.now();
@@ -1585,14 +2022,24 @@
                 trackEvent("DonationIntent", baseParams({
                     button: "quero_ajudar",
                     button_location: loc,
+                    amount: selectedAmount,
                     method: currentMethod,
                     client_time: new Date().toISOString()
                 }), true);
             }
 
+            function trackAmountSelection(amt) {
+                trackEvent("DonationAmountSelected", baseParams({
+                    amount: amt,
+                    currency: "MZN"
+                }), true);
+            }
+
             function trackMethodSelection(m) {
                 trackEvent("DonationMethodSelected", baseParams({
-                    method: m
+                    method: m,
+                    amount: selectedAmount,
+                    currency: "MZN"
                 }), true);
             }
 
@@ -1600,6 +2047,7 @@
                 if (!throttle("copy_" + m, 1500)) return;
                 trackEvent("CopyDonationNumber", baseParams({
                     method: m,
+                    amount: selectedAmount,
                     location: "payment_panel"
                 }), true);
             }
@@ -1619,6 +2067,9 @@
                 }
                 trackEvent(CFG.confirmEvent || "Donate", baseParams({
                     method: m,
+                    value: selectedAmount || undefined,
+                    currency: selectedAmount ? "MZN" : undefined,
+                    has_receipt: !!receiptFile,
                     button_location: "payment_panel",
                     client_time: new Date().toISOString()
                 }), false);
@@ -1667,6 +2118,22 @@
 
             function fmt(n) {
                 return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " MT";
+            }
+
+            function fmtBytes(bytes) {
+                if (!bytes) return "";
+                if (bytes < 1024) return bytes + " B";
+                if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+                return (bytes / 1048576).toFixed(1) + " MB";
+            }
+
+            function getDonorInfo() {
+                var nameEl = document.getElementById("donor-name");
+                var phoneEl = document.getElementById("donor-phone");
+                return {
+                    name: nameEl ? nameEl.value.trim() : "",
+                    phone: phoneEl ? phoneEl.value.trim() : ""
+                };
             }
 
             function waNumber() {
@@ -1742,9 +2209,124 @@
                 }, 250);
             });
 
+            var amtBtns = document.querySelectorAll(".amt-btn");
+            var otherBtn = document.getElementById("btn-other-amt");
+            var customPanel = document.getElementById("custom-amt-panel");
+            var customInput = document.getElementById("custom-amt-input");
+            var customApply = document.getElementById("custom-amt-apply");
+            var amtErr = document.getElementById("amt-err");
+            var amtPicked = document.getElementById("amt-picked");
+            var methodsStage = document.getElementById("methods-stage");
+            var selectedAmtLabel = document.getElementById("selected-amt-label");
+
+            var receiptInput = document.getElementById("receipt-file");
+            var receiptPreview = document.getElementById("receipt-preview");
+            var receiptImg = document.getElementById("receipt-img");
+            var receiptName = document.getElementById("receipt-name");
+            var receiptSize = document.getElementById("receipt-size");
+            var receiptClear = document.getElementById("receipt-clear");
+
             var pay = document.getElementById("pay");
             var thanks = document.getElementById("thanks");
+            var thanksSummary = document.getElementById("thanks-summary");
             var btns = document.querySelectorAll(".m-btn");
+
+            function updateReceiptUI(file) {
+                receiptFile = file || null;
+                if (!receiptFile) {
+                    receiptPreview.classList.remove("show");
+                    receiptImg.classList.remove("show");
+                    receiptImg.removeAttribute("src");
+                    receiptName.textContent = "Nenhum ficheiro selecionado";
+                    receiptSize.textContent = "";
+                    return;
+                }
+                receiptPreview.classList.add("show");
+                receiptName.textContent = receiptFile.name;
+                receiptSize.textContent = fmtBytes(receiptFile.size) + " · Pronto para anexar no WhatsApp";
+                if (receiptFile.type && receiptFile.type.indexOf("image/") === 0 && typeof FileReader !== "undefined") {
+                    var reader = new FileReader();
+                    reader.onload = function(ev) {
+                        receiptImg.src = ev.target.result;
+                        receiptImg.classList.add("show");
+                    };
+                    reader.readAsDataURL(receiptFile);
+                } else {
+                    receiptImg.classList.remove("show");
+                    receiptImg.removeAttribute("src");
+                }
+            }
+
+            receiptInput.addEventListener("change", function() {
+                var f = receiptInput.files && receiptInput.files[0] ? receiptInput.files[0] : null;
+                updateReceiptUI(f);
+            });
+
+            receiptClear.addEventListener("click", function() {
+                receiptInput.value = "";
+                updateReceiptUI(null);
+            });
+
+            function applyAmount(amt, fromPreset) {
+                var num = Number(amt);
+                if (!Number.isFinite(num) || num < MIN_AMT || num > MAX_AMT) {
+                    amtErr.textContent = "Digite um valor entre 10 MT e 10.000 MT.";
+                    return false;
+                }
+                num = Math.round(num);
+                selectedAmount = num;
+                amtErr.textContent = "";
+
+                amtBtns.forEach(function(b) {
+                    var match = fromPreset && Number(b.dataset.amt) === num;
+                    b.setAttribute("aria-pressed", match ? "true" : "false");
+                });
+                otherBtn.setAttribute("aria-pressed", fromPreset ? "false" : "true");
+                if (fromPreset) {
+                    customPanel.classList.remove("show");
+                }
+
+                var formatted = fmt(num);
+                selectedAmtLabel.textContent = formatted;
+                amtPicked.textContent = "Valor escolhido: " + formatted + ". Agora escolha o método de pagamento abaixo:";
+                methodsStage.classList.add("show");
+
+                if (currentMethod) {
+                    show(currentMethod);
+                }
+
+                trackAmountSelection(num);
+                return true;
+            }
+
+            amtBtns.forEach(function(b) {
+                b.addEventListener("click", function() {
+                    applyAmount(Number(b.dataset.amt), true);
+                });
+            });
+
+            otherBtn.addEventListener("click", function() {
+                amtBtns.forEach(function(b) {
+                    b.setAttribute("aria-pressed", "false");
+                });
+                otherBtn.setAttribute("aria-pressed", "true");
+                customPanel.classList.add("show");
+                amtErr.textContent = "";
+                try {
+                    customInput.focus();
+                } catch (e) {}
+            });
+
+            customApply.addEventListener("click", function() {
+                applyAmount(customInput.value, false);
+            });
+
+            customInput.addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    applyAmount(customInput.value, false);
+                }
+            });
 
             function waAnchor(href, loc, label) {
                 var a = document.createElement("a");
@@ -1759,6 +2341,18 @@
                 return a;
             }
 
+            function buildWaDonationMessage(k) {
+                var donor = getDonorInfo();
+                var parts = ["Olá! Acabei de fazer a minha doação"];
+                if (selectedAmount) parts.push("no valor de " + fmt(selectedAmount));
+                parts.push("via " + methodLabel(k) + ".");
+                if (donor.name) parts.push("Nome: " + donor.name + ".");
+                if (donor.phone) parts.push("Telefone: " + donor.phone + ".");
+                if (receiptFile) parts.push("Comprovativo: " + receiptFile.name + ".");
+                else parts.push("Segue o comprovativo.");
+                return parts.join(" ");
+            }
+
             function show(k) {
                 var d = PAY[k];
                 if (!d) return;
@@ -1770,7 +2364,7 @@
                 pay.innerHTML = "";
 
                 var h = document.createElement("h3");
-                h.textContent = d.title;
+                h.textContent = d.title + (selectedAmount ? " · " + fmt(selectedAmount) : "");
                 var p = document.createElement("p");
                 p.textContent = d.text;
                 var row = document.createElement("div");
@@ -1803,9 +2397,12 @@
                 pay.appendChild(row);
 
                 if (k === "outro") {
+                    var donor = getDonorInfo();
                     var acts = document.createElement("div");
                     acts.className = "pay-actions";
-                    acts.appendChild(waAnchor(waLink("Olá! Gostaria de ajudar a campanha. Pode indicar-me a melhor forma de doar?"), "outro_method", "Falar no WhatsApp"));
+                    var amtNote = selectedAmount ? " no valor de " + fmt(selectedAmount) : "";
+                    var donorNote = (donor.name ? " Nome: " + donor.name + "." : "") + (donor.phone ? " Telefone: " + donor.phone + "." : "");
+                    acts.appendChild(waAnchor(waLink("Olá! Gostaria de ajudar a campanha" + amtNote + "." + donorNote + " Pode indicar-me a melhor forma de doar?"), "outro_method", "Falar no WhatsApp"));
                     pay.appendChild(acts);
                 }
 
@@ -1837,8 +2434,17 @@
 
             function confirmDonation(k) {
                 trackDonateConfirmation(k);
+                var donor = getDonorInfo();
                 var wa = document.getElementById("wa-thanks");
-                wa.href = waLink("Olá! Acabei de fazer a minha doação via " + methodLabel(k) + ". Segue o comprovativo.");
+                wa.href = waLink(buildWaDonationMessage(k));
+
+                var sumParts = [];
+                if (donor.name) sumParts.push("Doador: " + donor.name);
+                if (donor.phone) sumParts.push("Telefone: " + donor.phone);
+                if (selectedAmount) sumParts.push("Valor: " + fmt(selectedAmount));
+                if (receiptFile) sumParts.push("Comprovativo: " + receiptFile.name);
+                thanksSummary.textContent = sumParts.join(" · ");
+
                 thanks.classList.add("show");
                 try {
                     thanks.scrollIntoView({
@@ -1855,7 +2461,6 @@
                 b.addEventListener("click", function() {
                     var k = b.dataset.m;
                     show(k);
-                    lastUserMethod = k;
                     trackMethodSelection(k);
                 });
             });
@@ -1863,9 +2468,6 @@
             document.querySelectorAll("[data-go]").forEach(function(a) {
                 a.addEventListener("click", function() {
                     trackDonationIntent(a.getAttribute("data-loc") || "desconhecido");
-                    if (!pay.classList.contains("show")) setTimeout(function() {
-                        show("mpesa");
-                    }, 400);
                 });
             });
 
