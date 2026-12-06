@@ -921,7 +921,7 @@
             transform: translateY(1px)
         }
 
-        /* ---------- Etapa 2: Página / Secção de Métodos de Pagamento ---------- */
+        /* ---------- Etapa 2: Métodos de Pagamento primeiro, depois Dados & Comprovativo ---------- */
 
         .payment-page {
             display: none;
@@ -994,172 +994,6 @@
         .btn-change-amt:hover {
             color: var(--navy);
             border-color: var(--navy)
-        }
-
-        .donor-box {
-            background: var(--bg-alt);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 24px
-        }
-
-        .donor-box h3 {
-            margin: 0 0 14px;
-            font-size: 16px;
-            color: var(--navy);
-            font-weight: 800
-        }
-
-        .donor-fields {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px
-        }
-
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px
-        }
-
-        .field-group label {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: var(--navy)
-        }
-
-        .field-group input[type="text"],
-        .field-group input[type="tel"] {
-            min-height: 46px;
-            padding: 10px 14px;
-            border: 2px solid var(--line);
-            border-radius: 8px;
-            background: var(--card);
-            color: var(--navy);
-            font: inherit;
-            font-size: 15px;
-            transition: border-color .15s
-        }
-
-        .field-group input[type="text"]:focus,
-        .field-group input[type="tel"]:focus {
-            border-color: var(--green)
-        }
-
-        .receipt-tab {
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px dashed var(--line)
-        }
-
-        .receipt-tab-head {
-            margin-bottom: 10px
-        }
-
-        .receipt-tab-title {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--navy)
-        }
-
-        .receipt-drop {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            background: var(--card);
-            border: 2px dashed var(--green);
-            border-radius: 10px;
-            padding: 14px 16px;
-            cursor: pointer;
-            transition: background .15s
-        }
-
-        .receipt-drop:hover {
-            background: var(--blush)
-        }
-
-        .receipt-drop input[type="file"] {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            opacity: 0;
-            pointer-events: none
-        }
-
-        .receipt-info {
-            font-size: 13.5px;
-            color: var(--ink)
-        }
-
-        .receipt-info strong {
-            display: block;
-            color: var(--navy)
-        }
-
-        .receipt-btn {
-            background: var(--green);
-            color: #fff;
-            border-radius: 8px;
-            padding: 9px 14px;
-            font-size: 13px;
-            font-weight: 700;
-            white-space: nowrap
-        }
-
-        .receipt-preview {
-            display: none;
-            margin-top: 12px;
-            align-items: center;
-            gap: 12px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            padding: 10px 12px
-        }
-
-        .receipt-preview.show {
-            display: flex
-        }
-
-        .receipt-preview img {
-            width: 56px;
-            height: 56px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: none
-        }
-
-        .receipt-preview img.show {
-            display: block
-        }
-
-        .receipt-meta {
-            flex: 1;
-            min-width: 0;
-            font-size: 13px
-        }
-
-        .receipt-meta b {
-            display: block;
-            color: var(--navy);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap
-        }
-
-        .receipt-clear {
-            background: transparent;
-            border: 1px solid var(--line);
-            color: var(--red-dark);
-            border-radius: 6px;
-            padding: 6px 10px;
-            font: inherit;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer
         }
 
         .m-grid {
@@ -1356,6 +1190,172 @@
             margin-top: 12px;
             color: var(--muted);
             font-size: 12.5px
+        }
+
+        .donor-box {
+            background: var(--bg-alt);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 24px
+        }
+
+        .donor-box h3 {
+            margin: 0 0 14px;
+            font-size: 16px;
+            color: var(--navy);
+            font-weight: 800
+        }
+
+        .donor-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px
+        }
+
+        .field-group label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .field-group input[type="text"],
+        .field-group input[type="tel"] {
+            min-height: 46px;
+            padding: 10px 14px;
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--navy);
+            font: inherit;
+            font-size: 15px;
+            transition: border-color .15s
+        }
+
+        .field-group input[type="text"]:focus,
+        .field-group input[type="tel"]:focus {
+            border-color: var(--green)
+        }
+
+        .receipt-tab {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--line)
+        }
+
+        .receipt-tab-head {
+            margin-bottom: 10px
+        }
+
+        .receipt-tab-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .receipt-drop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: var(--card);
+            border: 2px dashed var(--green);
+            border-radius: 10px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: background .15s
+        }
+
+        .receipt-drop:hover {
+            background: var(--blush)
+        }
+
+        .receipt-drop input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .receipt-info {
+            font-size: 13.5px;
+            color: var(--ink)
+        }
+
+        .receipt-info strong {
+            display: block;
+            color: var(--navy)
+        }
+
+        .receipt-btn {
+            background: var(--green);
+            color: #fff;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .receipt-preview {
+            display: none;
+            margin-top: 12px;
+            align-items: center;
+            gap: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 12px
+        }
+
+        .receipt-preview.show {
+            display: flex
+        }
+
+        .receipt-preview img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: none
+        }
+
+        .receipt-preview img.show {
+            display: block
+        }
+
+        .receipt-meta {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px
+        }
+
+        .receipt-meta b {
+            display: block;
+            color: var(--navy);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .receipt-clear {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: var(--red-dark);
+            border-radius: 6px;
+            padding: 6px 10px;
+            font: inherit;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer
         }
 
         /* ---------- Ações extra (WhatsApp / confirmação) ---------- */
@@ -1905,7 +1905,7 @@
                 </div>
             </div>
 
-            <!-- PASSO 2: PÁGINA / SECÇÃO ORGANIZADA DE MÉTODOS DE PAGAMENTO -->
+            <!-- PASSO 2: MÉTODOS DE PAGAMENTO PRIMEIRO, DEPOIS DADOS DO DOADOR E COMPROVATIVO -->
             <div class="payment-page" id="payment-page" aria-live="polite">
                 <div class="payment-top">
                     <div>
@@ -1917,6 +1917,31 @@
                         <button type="button" class="btn-change-amt" id="btn-change-amt">Alterar valor</button>
                     </div>
                 </div>
+
+                <div class="m-grid">
+                    <div>
+                        <h3>Escolha como deseja transferir</h3>
+                        <p class="sub">Selecione um método abaixo para copiar os dados de pagamento.</p>
+                    </div>
+                    <div>
+                        <div class="m-btns" role="group" aria-label="Métodos de doação">
+                            <button type="button" class="m-btn" data-m="mpesa" aria-pressed="false"><span class="logo-mpesa"><i>m</i>-Pesa</span>M-Pesa</button>
+                            <button type="button" class="m-btn" data-m="emola" aria-pressed="false"><span class="logo-emola"><i>e</i>-mola</span>e-Mola</button>
+                            <button type="button" class="m-btn" data-m="banco" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="#1c5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 16 5l13 7zM6 14v10M12 14v10M20 14v10M26 14v10M3 27h26"/></svg>Transferência bancária</button>
+                            <button type="button" class="m-btn" data-m="outro" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.800L3 29l6.400-2A13 13 0 1 0 16 3Z" fill="#25d366"/><path d="M11.500 10c.4-.8 1-.7 1.400-.6l.9 2.100c.1.300 0 .600-.2.900l-.6.700c.8 1.500 2 2.600 3.600 3.400l.8-.9c.2-.2.500-.3.800-.2l2 .9c.2.100.3.600 0 1.100-.5.900-1.500 1.400-2.600 1.200-3.300-.7-6.200-3.500-7-6.800-.1-.6.100-1.300.9-1.800Z" fill="#fff"/></svg>Outro método</button>
+                        </div>
+                    </div>
+                </div>
+
+                <ol class="steps" aria-label="Como doar">
+                    <li><b>1</b>Escolha o método</li>
+                    <li><b>2</b>Copie os dados</li>
+                    <li><b>3</b>Transfira na sua app, fora deste site</li>
+                    <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
+                </ol>
+                <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
+
+                <div class="pay" id="pay" aria-live="polite"></div>
 
                 <div class="donor-box" id="donor-details">
                     <h3>Dados do doador e comprovativo</h3>
@@ -1953,31 +1978,6 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="m-grid">
-                    <div>
-                        <h3>Escolha como deseja transferir</h3>
-                        <p class="sub">Selecione um método abaixo para copiar os dados de pagamento.</p>
-                    </div>
-                    <div>
-                        <div class="m-btns" role="group" aria-label="Métodos de doação">
-                            <button type="button" class="m-btn" data-m="mpesa" aria-pressed="false"><span class="logo-mpesa"><i>m</i>-Pesa</span>M-Pesa</button>
-                            <button type="button" class="m-btn" data-m="emola" aria-pressed="false"><span class="logo-emola"><i>e</i>-mola</span>e-Mola</button>
-                            <button type="button" class="m-btn" data-m="banco" aria-pressed="false"><svg viewBox="0 0 32 32" fill="none" stroke="#1c5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12 16 5l13 7zM6 14v10M12 14v10M20 14v10M26 14v10M3 27h26"/></svg>Transferência bancária</button>
-                            <button type="button" class="m-btn" data-m="outro" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11 19.800L3 29l6.400-2A13 13 0 1 0 16 3Z" fill="#25d366"/><path d="M11.500 10c.4-.8 1-.7 1.400-.6l.9 2.100c.1.300 0 .600-.2.900l-.6.700c.8 1.500 2 2.600 3.600 3.400l.8-.9c.2-.2.500-.3.800-.2l2 .9c.2.100.3.600 0 1.100-.5.900-1.500 1.400-2.600 1.200-3.300-.7-6.200-3.500-7-6.800-.1-.6.100-1.300.9-1.800Z" fill="#fff"/></svg>Outro método</button>
-                        </div>
-                    </div>
-                </div>
-
-                <ol class="steps" aria-label="Como doar">
-                    <li><b>1</b>Escolha o método</li>
-                    <li><b>2</b>Copie os dados</li>
-                    <li><b>3</b>Transfira na sua app, fora deste site</li>
-                    <li><b>4</b>Volte e toque em “Já fiz a minha doação”</li>
-                </ol>
-                <p class="steps-note">Atenção: tocar nesse botão é só um aviso. Não significa que o pagamento já foi verificado.</p>
-
-                <div class="pay" id="pay" aria-live="polite"></div>
 
                 <div class="thanks" id="thanks" tabindex="-1" aria-live="polite">
                     <h3>Obrigado por ajudar ❤️</h3>
